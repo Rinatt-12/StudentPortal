@@ -1,0 +1,22 @@
+@model List<Student>
+@{ ViewData["Title"] = "Студенттер"; }
+<h2>Студенттер тізімі</h2>
+<table class="table table-striped">
+  <thead><tr><th>#</th><th>Аты-жөні</th><th>Топ</th>@if (User.IsInRole("Admin")) {<th></th>}</tr></thead>
+  <tbody>
+  @foreach (var s in Model)
+  {
+    <tr>
+      <td>@s.Id</td><td>@s.FullName</td><td>@s.Group</td>
+      @if (User.IsInRole("Admin"))
+      {
+        <td>
+          <form asp-action="Delete" asp-route-id="@s.Id" method="post" onsubmit="return confirm('Жою керек пе?');">
+            <button class="btn btn-danger btn-sm" type="submit">Жою</button>
+          </form>
+        </td>
+      }
+    </tr>
+  }
+  </tbody>
+</table>
